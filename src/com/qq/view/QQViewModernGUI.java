@@ -8,16 +8,16 @@ import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
 public class QQViewModernGUI extends JFrame {
-    private CardLayout cardLayout = new CardLayout();
-    private JPanel mainPanel = new JPanel(cardLayout);
+    private final CardLayout cardLayout = new CardLayout();
+    private final JPanel mainPanel = new JPanel(cardLayout);
 
-    private JPanel loginPanel = new JPanel(new MigLayout("wrap, center", "[300]", "20[]20[]20[]20[]"));
-    private JTextField txtUserId = new JTextField(15);
-    private JPasswordField txtPassword = new JPasswordField(15);
+    private final JPanel loginPanel = new JPanel(new MigLayout("wrap, center", "[300]", "20[]20[]20[]20[]"));
+    private final JTextField txtUserId = new JTextField(15);
+    private final JPasswordField txtPassword = new JPasswordField(15);
 
-    private JPanel menuPanel = new JPanel(new BorderLayout(10,10));
-    private JLabel lblWelcome = new JLabel("", SwingConstants.CENTER);
-    private QQClientService clientService = new QQClientService();
+    private final JPanel menuPanel = new JPanel(new BorderLayout(10,10));
+    private final JLabel lblWelcome = new JLabel("", SwingConstants.CENTER);
+    private final QQClientService clientService = new QQClientService();
 
     public QQViewModernGUI() {
         try { UIManager.setLookAndFeel(new FlatLightLaf()); }
