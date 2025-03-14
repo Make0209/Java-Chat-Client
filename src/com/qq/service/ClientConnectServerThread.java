@@ -1,6 +1,7 @@
 package com.qq.service;
 
 import com.qq.common.Message;
+import com.qq.common.MessageType;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -34,7 +35,13 @@ public class ClientConnectServerThread extends Thread {
                 objectInputStream = new ObjectInputStream(socket.getInputStream());
                 try {
                     Message receiveMessage = (Message) objectInputStream.readObject();
-
+                    if (receiveMessage.getMesType().equals(MessageType.MESSAGE_RET_ONLINE_USERS)) {
+                        System.out.println("当前在线用户为：");
+                        String[] s = receiveMessage.getContent().split(" ");
+                        for (String string : s) {
+                            System.out.println("用户：" + string);
+                        }
+                    }
                 } catch (ClassNotFoundException e) {
                     System.out.println("信息转换时出现错误" + e.getMessage());
                     break;

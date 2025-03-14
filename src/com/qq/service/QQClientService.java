@@ -28,7 +28,7 @@ public class QQClientService {
         boolean confirm = false;
         try {
             //连接到服务器
-            socket = new Socket("192.168.1.192", 8888);
+            socket = new Socket("192.168.43.87", 8888);
             //向服务器发送user对象，其中包含id和密码
             objectOutputStream = new ObjectOutputStream(socket.getOutputStream());
             objectOutputStream.writeObject(user);
@@ -42,6 +42,7 @@ public class QQClientService {
                 if (loginConfirmation.getMesType().equals(MessageType.MESSAGE_LOGIN_SUCCEED)) {
                     //登录成功后创建线程并添加到集合中
                     ClientConnectServerThread clientConnectServerThread = new ClientConnectServerThread(socket);
+                    clientConnectServerThread.setDaemon(true);
                     clientConnectServerThread.start();
                     ManageClientThread.addClient(userId, clientConnectServerThread);
                     confirm = true;
@@ -55,5 +56,24 @@ public class QQClientService {
             System.out.println("连接服务器时出现错误！" + e.getMessage());
         }
         return confirm;
+    }
+
+    /**
+     * 功能：该方法会向服务器发送获取在线用户列表的请求
+     */
+    public void onlineUsersList() {
+        //获取一个message对象并将其消息类型设置为获取在线用户列表状态
+        Message message = new Message();
+        message.setMesType(MessageType.MESSAGE_GET_ONLINE_USERS);
+        //从线程集合中获取当前登录账户所对应的线程
+        ClientConnectServerThread client = ManageClientThread.getClient(user.getUserId());
+        try {
+            //通过该线程获取其socket，得到对象输出流，并发送message对象
+            ObjectOutputStream objectOutputStream = new ObjectOutputStream(client.getSocket().getOutputStream());
+            objectOutputStream.writeObject(message);
+            objectOutputStream.flush();
+        } catch (IOException e) {
+            System.out.println("发送请求时出现错误！" + e.getMessage());
+        }
     }
 }
