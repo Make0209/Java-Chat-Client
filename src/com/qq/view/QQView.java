@@ -62,6 +62,7 @@ public class QQView {
                                     System.out.println("4. 发送文件");
                                     break;
                                 case 9:
+                                    clientService.logOut();
                                     subLoop = false;
                                     System.out.println("账号退出！");
                                     break;

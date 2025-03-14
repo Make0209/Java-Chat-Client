@@ -7,7 +7,6 @@ import com.qq.common.User;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.net.InetAddress;
 import java.net.Socket;
 
 public class QQClientService {
@@ -42,8 +41,10 @@ public class QQClientService {
                 if (loginConfirmation.getMesType().equals(MessageType.MESSAGE_LOGIN_SUCCEED)) {
                     //登录成功后创建线程并添加到集合中
                     ClientConnectServerThread clientConnectServerThread = new ClientConnectServerThread(socket);
+                    //将线程设置为守护线程，在主线程结束后，该通信线程也会结束
                     clientConnectServerThread.setDaemon(true);
                     clientConnectServerThread.start();
+                    //添加到线程集合中
                     ManageClientThread.addClient(userId, clientConnectServerThread);
                     confirm = true;
                 } else {
@@ -74,6 +75,23 @@ public class QQClientService {
             objectOutputStream.flush();
         } catch (IOException e) {
             System.out.println("发送请求时出现错误！" + e.getMessage());
+        }
+    }
+
+    /**
+     * 功能：该方法会向服务器发送下线请求
+     */
+    public void logOut() {
+        Message logOutMes = new Message();
+        logOutMes.setMesType(MessageType.MESSAGE_CLIENT_EXIT);
+        ClientConnectServerThread client = ManageClientThread.getClient(user.getUserId());
+        try {
+            ObjectOutputStream objectOutputStream = new ObjectOutputStream(client.getSocket().getOutputStream());
+            objectOutputStream.writeObject(logOutMes);
+            objectOutputStream.flush();
+            System.out.println("已经向服务器发送下线请求！");
+        } catch (IOException e) {
+            System.out.println("退出登录请求发送失败！" + e.getMessage());
         }
     }
 }

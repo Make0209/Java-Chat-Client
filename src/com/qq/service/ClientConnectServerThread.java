@@ -32,9 +32,12 @@ public class ClientConnectServerThread extends Thread {
         ObjectInputStream objectInputStream;
         while (true) {
             try {
+                //从socket获取对象输入流
                 objectInputStream = new ObjectInputStream(socket.getInputStream());
                 try {
+                    //将类型转换为message
                     Message receiveMessage = (Message) objectInputStream.readObject();
+                    //判断消息类型是否是返回在线用户类型，是的话就用空格来分割字符串得到数组并遍历
                     if (receiveMessage.getMesType().equals(MessageType.MESSAGE_RET_ONLINE_USERS)) {
                         System.out.println("当前在线用户为：");
                         String[] s = receiveMessage.getContent().split(" ");
@@ -47,7 +50,7 @@ public class ClientConnectServerThread extends Thread {
                     break;
                 }
             } catch (IOException e) {
-                System.out.println("\n服务器关闭！" + e.getMessage());
+                System.out.println("\n服务器关闭或该账号登出" + e.getMessage());
                 break;
             }
         }
