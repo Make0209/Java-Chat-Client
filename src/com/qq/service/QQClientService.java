@@ -4,10 +4,10 @@ import com.qq.common.Message;
 import com.qq.common.MessageType;
 import com.qq.common.User;
 
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+import java.io.*;
 import java.net.Socket;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 public class QQClientService {
     private final User user  = new User();
@@ -132,6 +132,42 @@ public class QQClientService {
         } catch (IOException e) {
             System.out.println("群发消息发送失败！" + e.getMessage());
         }
+    }
 
+    /**
+     * 功能：向指定用户发送文件
+     * @param fileGetter 文件接收者
+     * @param path 文件路径
+     * @param fileType 文件类型
+     */
+    public void sendFile(String fileGetter, String path, String fileType) {
+        //获取一个新的message对象
+        Message message = new Message();
+        //判断发送文件类型，并将其设置为相应的状态属性
+        if (fileType.equals("文本文件")) {
+            message.setMesType(MessageType.MESSAGE_SEND_TEXT_FILE_MES);
+        }
+        if (fileType.equals("二进制文件")) {
+            message.setMesType(MessageType.MESSAGE_SEND_BINARY_FILE_MES);
+        }
+        message.setSender(user.getUserId());
+        //设置接收者id
+        message.setGetter(fileGetter);
+        String[] split = path.split("\\\\");
+        message.setContent(split[split.length - 1]);
+        ClientConnectServerThread client = ManageClientThread.getClient(user.getUserId());
+        try {
+            //将文件全部读取到字节数组
+            byte[] bytes = Files.readAllBytes(Paths.get(path));
+            //将字节数组赋给一个object对象并发送
+            message.setData(bytes);
+            ObjectOutputStream objectOutputStream = new ObjectOutputStream(client.getSocket().getOutputStream());
+            objectOutputStream.writeObject(message);
+            objectOutputStream.flush();
+        } catch (FileNotFoundException e) {
+            System.out.println("文件读取出现异常！" + e.getMessage());
+        } catch (IOException e) {
+            System.out.println("将文件读取到字符数组时出现错误！" + e.getMessage());
+        }
     }
 }

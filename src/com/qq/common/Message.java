@@ -1,5 +1,6 @@
 package com.qq.common;
 
+import java.io.File;
 import java.io.Serial;
 import java.io.Serializable;
 import java.text.DateFormat;
@@ -14,6 +15,7 @@ public class Message implements Serializable {
     private String content;
     private String mesType;
     private LocalDateTime dateTime = LocalDateTime.now();
+    private byte[] data;
 
     public LocalDateTime getDateTime() {
         return dateTime;
@@ -53,5 +55,13 @@ public class Message implements Serializable {
 
     public void setMesType(String mesType) {
         this.mesType = mesType;
+    }
+
+    public byte[] getData() {
+        return data;
+    }
+
+    public void setData(byte[] data) {
+        this.data = data;
     }
 }

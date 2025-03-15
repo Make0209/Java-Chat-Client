@@ -13,7 +13,8 @@ public class QQView {
      * 功能：显示主菜单界面
      */
     public void mainMenu() {
-        outer:while (loop) {
+        outer:
+        while (loop) {
             System.out.println("---------------欢迎登录网络通信系统---------------");
             System.out.println("\t\t\t\t  1. 登录系统");
             System.out.println("\t\t\t\t  9. 退出系统");
@@ -65,7 +66,23 @@ public class QQView {
                                     clientService.sendMessage(getterId, content);
                                     break;
                                 case 4:
-                                    System.out.println("4. 发送文件");
+                                    System.out.print("请输入要发送文件的路径：");
+                                    String path = Utility.readString(50);
+                                    System.out.print("请输入接收者ID：");
+                                    String fileGetter = Utility.readString(50);
+                                    System.out.println("1. 文本文件");
+                                    System.out.println("2. 二进制文件");
+                                    System.out.print("请输入类型序号：");
+                                    int fileType = Utility.readInt(1);
+                                    switch (fileType) {
+                                        case 1:
+                                            clientService.sendFile(fileGetter, path, "文本文件");
+                                            break;
+                                        case 2:
+                                            clientService.sendFile(fileGetter, path, "二进制文件");
+                                            break;
+                                    }
+                                    System.out.println("文件已发送！");
                                     break;
                                 case 9:
                                     clientService.logOut();

@@ -32,4 +32,12 @@ public interface MessageType {
      * 功能：该属性表示该消息为群发消息
      */
     String MESSAGE_MASS_MES = "7";
+    /**
+     * 功能：该属性表示该消息为发送文本类型文件
+     */
+    String MESSAGE_SEND_TEXT_FILE_MES = "8";
+    /**
+     * 功能：该属性表示该消息为发送二进制类型文件
+     */
+    String MESSAGE_SEND_BINARY_FILE_MES = "9";
 }
