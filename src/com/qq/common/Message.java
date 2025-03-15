@@ -2,6 +2,9 @@ package com.qq.common;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.text.DateFormat;
+import java.time.LocalDateTime;
+import java.util.Date;
 
 public class Message implements Serializable {
     @Serial
@@ -10,6 +13,15 @@ public class Message implements Serializable {
     private String getter;
     private String content;
     private String mesType;
+    private LocalDateTime dateTime = LocalDateTime.now();
+
+    public LocalDateTime getDateTime() {
+        return dateTime;
+    }
+
+    public void setDateTime(LocalDateTime dateTime) {
+        this.dateTime = dateTime;
+    }
 
     public String getSender() {
         return sender;

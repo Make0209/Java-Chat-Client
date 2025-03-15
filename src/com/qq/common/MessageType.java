@@ -28,4 +28,8 @@ public interface MessageType {
      * 功能：该属性表示服务器或者客户端退出
      */
     String MESSAGE_CLIENT_EXIT = "6";
+    /**
+     * 功能：该属性表示该消息为群发消息
+     */
+    String MESSAGE_MASS_MES = "7";
 }

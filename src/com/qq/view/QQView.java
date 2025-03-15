@@ -53,7 +53,9 @@ public class QQView {
                                     }
                                     break;
                                 case 2:
-                                    System.out.println("2. 群发消息");
+                                    System.out.print("请输入群发消息内容：");
+                                    String contentToAll = Utility.readString(100);
+                                    clientService.sendMessageToAll(contentToAll);
                                     break;
                                 case 3:
                                     System.out.print("请输入发送对象：");

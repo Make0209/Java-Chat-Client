@@ -114,4 +114,24 @@ public class QQClientService {
             System.out.println("发送失败！" + e.getMessage());
         }
     }
+
+    /**
+     * 功能：向所有在线成员发送消息
+     * @param content 发送内容
+     */
+    public void sendMessageToAll(String content) {
+        Message message = new Message();
+        message.setMesType(MessageType.MESSAGE_MASS_MES);
+        message.setContent(content);
+        message.setSender(user.getUserId());
+        ClientConnectServerThread client = ManageClientThread.getClient(user.getUserId());
+        try {
+            ObjectOutputStream objectOutputStream = new ObjectOutputStream(client.getSocket().getOutputStream());
+            objectOutputStream.writeObject(message);
+            objectOutputStream.flush();
+        } catch (IOException e) {
+            System.out.println("群发消息发送失败！" + e.getMessage());
+        }
+
+    }
 }

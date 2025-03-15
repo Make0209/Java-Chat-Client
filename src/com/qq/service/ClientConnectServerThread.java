@@ -47,7 +47,12 @@ public class ClientConnectServerThread extends Thread {
                     }
                     if (receiveMessage.getMesType().equals(MessageType.MESSAGE_COMM_MES)) {
                         System.out.println("\n收到消息：");
-                        System.out.println(receiveMessage.getSender() + "：" + receiveMessage.getContent());
+                        System.out.println(receiveMessage.getDateTime().toString());
+                        System.out.print(receiveMessage.getSender() + "：" + receiveMessage.getContent());
+                    }
+                    if (receiveMessage.getMesType().equals(MessageType.MESSAGE_MASS_MES)) {
+                        System.out.println("\n收到来自 " + receiveMessage.getSender() + " 的群发消息：");
+                        System.out.println(receiveMessage.getContent());
                     }
                 } catch (ClassNotFoundException e) {
                     System.out.println("信息转换时出现错误" + e.getMessage());
