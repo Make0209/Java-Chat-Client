@@ -6,8 +6,6 @@ import com.qq.common.MessageType;
 import java.io.*;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.util.Arrays;
 
 /**
  * 功能：该类负责运行一个持续从服务器获取消息的线程
