@@ -14,8 +14,8 @@ public class QQClientService {
 
     /**
      * 功能：判断登陆状态，若登录成功，将会启动一个线程维持与服务器的通信，同时会将线程添加到HashMap中
-     * @param userId
-     * @param passwd
+     * @param userId 登录id
+     * @param passwd 登录密码
      * @return 登陆成功返回true 失败返回false
      */
     public boolean login(String userId, String passwd) {
@@ -27,7 +27,7 @@ public class QQClientService {
         boolean confirm = false;
         try {
             //连接到服务器
-            socket = new Socket("192.168.43.87", 8888);
+            socket = new Socket("192.168.1.192", 8888);
             //向服务器发送user对象，其中包含id和密码
             objectOutputStream = new ObjectOutputStream(socket.getOutputStream());
             objectOutputStream.writeObject(user);
@@ -92,6 +92,26 @@ public class QQClientService {
             System.out.println("已经向服务器发送下线请求！");
         } catch (IOException e) {
             System.out.println("退出登录请求发送失败！" + e.getMessage());
+        }
+    }
+
+    /**
+     * 功能：向指定用户发送私聊信息
+     * @param getterId 接收者id
+     * @param content 发送内容
+     */
+    public void sendMessage(String getterId, String content) {
+        Message message = new Message();
+        message.setGetter(getterId);
+        message.setContent(content);
+        message.setMesType(MessageType.MESSAGE_COMM_MES);
+        ClientConnectServerThread client = ManageClientThread.getClient(user.getUserId());
+        try {
+            ObjectOutputStream objectOutputStream = new ObjectOutputStream(client.getSocket().getOutputStream());
+            objectOutputStream.writeObject(message);
+            objectOutputStream.flush();
+        } catch (IOException e) {
+            System.out.println("发送失败！" + e.getMessage());
         }
     }
 }

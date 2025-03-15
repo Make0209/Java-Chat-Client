@@ -16,7 +16,7 @@ public class ClientConnectServerThread extends Thread {
 
     /**
      * 功能：ClientConnectServerThread构造器，使线程持有一个Socket
-     * @param socket
+     * @param socket 登录对象的socket
      */
     public ClientConnectServerThread(Socket socket) {
         this.socket = socket;
@@ -44,6 +44,10 @@ public class ClientConnectServerThread extends Thread {
                         for (String string : s) {
                             System.out.println("用户：" + string);
                         }
+                    }
+                    if (receiveMessage.getMesType().equals(MessageType.MESSAGE_COMM_MES)) {
+                        System.out.println("\n收到消息：");
+                        System.out.println(receiveMessage.getSender() + "：" + receiveMessage.getContent());
                     }
                 } catch (ClassNotFoundException e) {
                     System.out.println("信息转换时出现错误" + e.getMessage());

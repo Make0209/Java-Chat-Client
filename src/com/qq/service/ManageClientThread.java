@@ -11,8 +11,8 @@ public class ManageClientThread {
 
     /**
      * 功能：将用户所对应启动的线程放入到集合中
-     * @param userId
-     * @param clientThread
+     * @param userId 登录id
+     * @param clientThread 登录id所对应的线程
      */
     public static void addClient(String userId, ClientConnectServerThread clientThread) {
         clientsHashMap.put(userId, clientThread);
@@ -20,7 +20,7 @@ public class ManageClientThread {
 
     /**
      * 功能：通过用户id返回一个相应的客户端和服务器连接的对象
-     * @param userId
+     * @param userId 登录id
      * @return 一个与用户id对应的ClientConnectServerThread对象
      */
     public static ClientConnectServerThread getClient(String userId) {

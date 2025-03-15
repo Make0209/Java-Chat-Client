@@ -56,7 +56,11 @@ public class QQView {
                                     System.out.println("2. 群发消息");
                                     break;
                                 case 3:
-                                    System.out.println("3. 私聊消息");
+                                    System.out.print("请输入发送对象：");
+                                    String getterId = Utility.readString(50);
+                                    System.out.print("请输入发送内容：");
+                                    String content = Utility.readString(100);
+                                    clientService.sendMessage(getterId, content);
                                     break;
                                 case 4:
                                     System.out.println("4. 发送文件");
