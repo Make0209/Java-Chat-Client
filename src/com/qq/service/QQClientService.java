@@ -155,6 +155,7 @@ public class QQClientService {
         message.setGetter(fileGetter);
         String[] split = path.split("\\\\");
         message.setContent(split[split.length - 1]);
+
         ClientConnectServerThread client = ManageClientThread.getClient(user.getUserId());
         try {
             //将文件全部读取到字节数组

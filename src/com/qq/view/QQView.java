@@ -67,7 +67,7 @@ public class QQView {
                                     break;
                                 case 4:
                                     System.out.print("请输入要发送文件的路径：");
-                                    String path = Utility.readString(50);
+                                    String path = Utility.readString(150);
                                     System.out.print("请输入接收者ID：");
                                     String fileGetter = Utility.readString(50);
                                     System.out.println("1. 文本文件");
